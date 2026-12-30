@@ -1,0 +1,36 @@
+body{background:linear-gradient(170deg,#0b8699,#074565 33%,#051a39 82%) fixed;color:#efffff}
+#ocean{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:repeating-linear-gradient(112deg,transparent 0 7%,#98ffff08 9%,transparent 16%)}
+#ocean:before{content:"";position:absolute;inset:-10% -25% 88%;background:radial-gradient(ellipse at bottom,transparent 58%,#aaffff44 60%) 0 100%/160px 40px repeat-x;animation:wave 11s linear infinite}
+#ocean svg{position:absolute;width:30vw;left:-4%;top:20%;opacity:.24;filter:brightness(.3);animation:float 9s ease-in-out alternate infinite}
+#ocean svg+svg{left:79%;top:55%;width:19vw;animation-delay:-5s}
+#ocean i{position:absolute;bottom:-25px;width:11px;height:11px;border-radius:50%;border:1px solid #c5ffff52;box-shadow:inset 2px 2px #c5ffff33;animation:rise linear infinite}
+@keyframes rise{to{transform:translate(40px,-110vh)}}
+@keyframes wave{to{background-position:160px 100%}}
+@keyframes float{to{transform:translate(-8%,20%) rotate(-6deg)}}
+main{max-width:800px}h1{font-size:32px}small,summary,a{color:#bdf8ff}
+#mode,#invite,article,.sea,aside{background:#031e39bb;border:1px solid #99f8ff38;border-radius:18px;padding:14px 20px;margin:10px 0}
+#mode{padding:8px 16px;background:#06385199}#mode button{padding:8px 14px}
+input{padding:10px;min-width:0;flex:1;border-radius:8px}
+button{background:#105070;border-color:#6dd8ed80;transition:transform .18s}
+.primary{background:#ffcf79}
+.cards{gap:clamp(3px,1vw,12px)}
+.card,.sea .card{position:relative;width:min(15%,94px);background:linear-gradient(160deg,#fffff5,#b8eff6);border:2px solid #f5ffff;color:#063c60;border-radius:10px;display:flex;flex-direction:column;justify-content:space-evenly;overflow:hidden}
+.card em{font: bold clamp(20px,4vw,32px) Georgia;align-self:flex-start;margin-left:10%}
+.card svg{width:90%;height:42%}
+.card label{font:600 clamp(9px,1.4vw,12px) system-ui;pointer-events:none}
+.card.gold{background:linear-gradient(145deg,#fff7c6,#ffbf63);border-color:#ffeebb;box-shadow:0 0 16px #ffc14e66}
+.card.back{width:min(12%,54px);background:linear-gradient(135deg,#128493,#08355a);border:3px double #70d9eb}
+.back svg{width:74%}.back label{font:10px Georgia;letter-spacing:1px;color:#acfaff}
+.sea{background:linear-gradient(110deg,#09667cad,#092e50db)}
+.sea .card{width:min(14%,56px)}.sea em{font-size:20px}.sea label{display:none}
+.sea .card:last-child{outline:2px solid #65fff3;animation:splash .45s ease-out}
+@keyframes splash{from{transform:translateY(-12px) rotate(-9deg);opacity:.25}}
+aside{color:#bdfaff;padding:9px}
+@media(max-width:600px){
+ main{padding:8px}body,button{font-size:13px}
+ article,.sea,#mode{padding:10px;margin:6px 0}
+ .cards{justify-content:space-between;min-height:44px}
+ .cards:has(.card:nth-child(-n+5):last-child),.sea .cards{justify-content:flex-start}
+ .card label{display:none}.card{aspect-ratio:2/3}
+}
+@media(prefers-reduced-motion:reduce){*,:before{animation:none!important;transition:none!important}}

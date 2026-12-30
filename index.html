@@ -1,0 +1,20 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="tide-api" content="https://tide-game-api.shiratame-tide.workers.dev/api"><title>潮目 ｜ TIDE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f4f2df;background:radial-gradient(ellipse at 50% 42%,#164b56,#061b28 78%) fixed;font:15px system-ui}main{max-width:780px;margin:auto;padding:16px}header,section,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font: bold 28px serif;letter-spacing:5px;margin:8px 0}small,summary{color:#94d9cf;letter-spacing:1px}summary{cursor:pointer}article{padding:15px 0}b{color:#ffda8c}button{font:inherit;font-weight:bold;cursor:pointer;color:inherit;background:#15424c;border:1px solid #689599;border-radius:10px;padding:12px}button:disabled{opacity:.5;cursor:default}button:enabled:hover{transform:translateY(-3px);filter:brightness(1.13)}.cards{display:flex;gap:6px;margin:10px 0;min-height:60px;align-items:center}.card{width:min(13vw,68px);aspect-ratio:5/7;padding:0;display:grid;place-items:center;background:#f7eed7;color:#103b49;border:4px double #a7b4a9;font: bold min(8vw,34px) Georgia;border-radius:8px;box-shadow:0 4px 9px #03172066}.card:disabled{opacity:1}.back{background:repeating-linear-gradient(45deg,#105363 0 5px,#176272 5px 7px);color:#8bd5cf;border-color:#5799a5;width:min(10vw,46px);font-size:20px}.gold,.primary{background:#ffda8c;color:#3d321c}.sea{background:#021e2b77;border:1px solid #45828b;border-radius:18px;padding:16px}.sea strong{font:42px Georgia}.sea .cards{flex-wrap:wrap}.sea .card{width:min(10vw,46px);font-size:23px}.sea .card:last-child{outline:2px solid #76e0d0}nav button{flex:1;padding:12px 2px}aside{text-align:center;background:#092530;padding:12px;border-radius:10px;margin:12px 0}details{line-height:1.9;margin-top:16px}#next{width:100%;margin-top:10px}.danger{color:#ffac92}
+</style>
+<link rel="stylesheet" href="ocean.css">
+<div id="ocean" aria-hidden="true"></div>
+<main><header><h1>潮目 <small>TIDE</small></h1><small id="round"></small></header>
+<section id="mode"><span>CPU 対戦</span><button id="create">オンライン対戦を作成</button></section>
+<div id="notice" role="status"></div>
+<div id="invite" hidden><p>対戦相手にこのリンクを共有してください。</p>
+<section><input readonly aria-label="招待リンク"><button id="copy">コピー</button></section>
+<p id="local" hidden>このアドレスは同じ端末専用です。別端末から遊ぶには、両者がアクセスできるURLで部屋を作成してください。</p></div>
+<div id="board"></div>
+<details><summary>遊び方と勝敗の決め方</summary>
+<p>1〜5が各2枚、6が6枚。毎回6枚ずつ配り、4枚は伏せて除外します。先手は交互です。</p>
+<p>自分の合計は手札＋取った札です。金色の「潮目」を取ると、1枚につき合計に2を加えます。場の上限には額面だけを数えます。</p>
+<p>交互に手札を1枚出す、場の右端を取る、6を1枚捨てる、勝負、降参のどれかを選びます。例えば6を出すと合計が6減り、上限が6増えます。</p>
+<p>勝負した時点で上限以内の高い方が2点。両者超過と同値は無得点。降参は相手に1点。先に6点で優勝です。</p></details></main>
+<script src="game.js"></script><script src="art.js"></script><script src="client.js"></script></html>
